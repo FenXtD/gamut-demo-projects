@@ -1,0 +1,5 @@
+.gamut/
+*/.gamut/
+*/gamut.d.luau
+build/
+*.vpak

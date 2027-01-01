@@ -11,6 +11,7 @@ ordinary Gamut project. Open it in Gamut Studio, or run it with the `gamut` comm
 | [dungeon_crawler](dungeon_crawler/) | A top-down maze over three generated floors, with tilemaps, dialogue and accessibility options |
 | [platformer](platformer/) | Three 2D platformer levels in grassy ruins, on Box2D physics |
 | [ridge_run](ridge_run/) | A hike over generated terrain to light five beacons, also playable as networked co-op |
+| [rush_hour](rush_hour/) | A taxi shift through a city of traffic lights, roadworks and rush hour |
 | [monument](monument/) | A sculpture in a lake at sunset: sky, clouds, volumetric light, water and scanned stone |
 | [showcase](showcase/) | The Foundry: a robot in a lit sci-fi hangar with reflective floors |
 

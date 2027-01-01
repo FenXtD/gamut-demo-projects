@@ -1,0 +1,3536 @@
+{
+  "format": "gamut.scene",
+  "version": 1,
+  "name": "Rush Hour",
+  "entities": [
+    {
+      "uuid": "f3cc7249-6d15-4784-8bb5-4118c3139884",
+      "name": "Main Camera",
+      "components": {
+        "Camera": {
+          "projection": "perspective",
+          "fov_y": 60,
+          "ortho_height": 10,
+          "near": 0.10000000149011612,
+          "far": 900,
+          "primary": true
+        },
+        "Script": {
+          "script": "scripts/taxi_camera.luau",
+          "enabled": true,
+          "properties": {}
+        },
+        "Transform": {
+          "position": [
+            120,
+            180,
+            180
+          ],
+          "rotation": [
+            -0.2030324786901474,
+            0,
+            0,
+            0.9791720509529114
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "02a18f3b-ef5f-47ff-b804-82211e81e3c8",
+      "name": "Sun",
+      "components": {
+        "Light": {
+          "type": "directional",
+          "color": [
+            1,
+            0.9599999785423279,
+            0.8999999761581421,
+            1
+          ],
+          "intensity": 4.0,
+          "range": 10,
+          "shadows": true
+        },
+        "Transform": {
+          "position": [
+            0,
+            10,
+            0
+          ],
+          "rotation": [
+            -0.27254608273506165,
+            -0.40307000279426575,
+            -0.1270957738161087,
+            0.8643494248390198
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "ea66f7f6-c7f9-4982-b76c-fa498dad3b6a",
+      "name": "Environment",
+      "components": {
+        "Environment": {
+          "sky_zenith": [
+            0.18000000715255737,
+            0.36000001430511475,
+            0.75,
+            1
+          ],
+          "sky_horizon": [
+            0.6200000047683716,
+            0.7200000286102295,
+            0.8500000238418579,
+            1
+          ],
+          "ground": [
+            0.2199999988079071,
+            0.20000000298023224,
+            0.18000000715255737,
+            1
+          ],
+          "ambient_intensity": 0.6000000238418579,
+          "draw_sky": true,
+          "clear_color": [
+            0.05000000074505806,
+            0.05000000074505806,
+            0.05999999865889549,
+            1
+          ],
+          "tonemapper": "aces",
+          "exposure": 0.6000000238418579,
+          "exposure_compensation": 0,
+          "auto_exposure": false,
+          "auto_exposure_min_ev": -4,
+          "auto_exposure_max_ev": 6,
+          "saturation": 1,
+          "contrast": 1,
+          "vignette": 0.25,
+          "lens_distortion": 0,
+          "chromatic_aberration": 0,
+          "film_grain": 0,
+          "white_balance": 6500,
+          "white_balance_tint": 0,
+          "bloom_intensity": 0.03999999910593033,
+          "bloom_threshold": 1,
+          "ao_intensity": 1,
+          "ao_radius": 0.6000000238418579,
+          "contact_shadow_length": 0.30000001192092896,
+          "contact_shadow_thickness": 0.25,
+          "shadow_distance": 120,
+          "wind": [
+            2.799999952316284,
+            0,
+            1
+          ],
+          "fog": "exponential_squared",
+          "fog_color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "fog_start": 12,
+          "fog_end": 400,
+          "fog_density": 0.01600000075995922,
+          "fog_max_opacity": 1,
+          "fog_from_sky": true,
+          "coverage_amount": 0,
+          "coverage_color": [
+            0.8600000143051147,
+            0.8899999856948853,
+            0.949999988079071,
+            1
+          ],
+          "coverage_roughness": 0.800000011920929,
+          "coverage_slope": 0.550000011920929,
+          "lightmap": "scenes/main.vlightmap",
+          "environment_map": "79c5cde0-59c5-42b1-8c8f-69f900975ee9",
+          "environment_intensity": 1,
+          "environment_rotation": 0,
+          "sky_blur": 0,
+          "physical_sky": false,
+          "atmosphere_density": 1,
+          "atmosphere_haze": 1,
+          "atmosphere_intensity": 1,
+          "atmosphere_tints_sun": true,
+          "volumetric_fog": false,
+          "volumetric_density": 0.019999999552965164,
+          "volumetric_height": 0,
+          "volumetric_falloff": 0.10000000149011612,
+          "volumetric_albedo": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "volumetric_anisotropy": 0.6000000238418579,
+          "volumetric_distance": 80,
+          "volumetric_sun": 1,
+          "volumetric_ambient": 1,
+          "volumetric_local_lights": 1,
+          "volumetric_temporal": 0.8999999761581421,
+          "volumetric_noise": 0,
+          "volumetric_noise_scale": 6,
+          "volumetric_wind": [
+            0.6000000238418579,
+            0,
+            0.25
+          ],
+          "volumetric_self_shadow": 0,
+          "clouds": false,
+          "cloud_coverage": 0.5,
+          "cloud_density": 0.029999999329447746,
+          "cloud_bottom": 1500,
+          "cloud_thickness": 2000,
+          "cloud_size": 4000,
+          "cloud_detail": 0.3499999940395355,
+          "cloud_wind": [
+            10,
+            0,
+            4
+          ],
+          "cloud_anisotropy": 0.6000000238418579,
+          "cloud_sun": 1,
+          "cloud_ambient": 1,
+          "cloud_distance": 30000,
+          "cloud_shadows": 1,
+          "precipitation": "none",
+          "precipitation_intensity": 1,
+          "precipitation_wind": [
+            0,
+            0,
+            0
+          ],
+          "precipitation_radius": 15,
+          "precipitation_size": 0,
+          "precipitation_speed": 0,
+          "precipitation_color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "precipitation_opacity": 0,
+          "precipitation_brightness": 1,
+          "wetness": 0,
+          "puddles": 0,
+          "puddle_size": 3,
+          "precipitation_ripples": 1,
+          "precipitation_splashes": 1
+        },
+        "Transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "22b57bcc-6c1d-55b1-ab75-63408d15f2c7",
+      "name": "Ground",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.18,
+            0.19,
+            0.2,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.95,
+          "cast_shadows": false,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            0,
+            -0.05,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            260.0,
+            0.1,
+            260.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "d5a1853a-f5b1-5388-bfbd-87a7eb9b6bce",
+      "name": "City",
+      "components": {
+        "TrafficNetwork": {
+          "network": "",
+          "columns": 5,
+          "rows": 5,
+          "block": 40.0,
+          "lanes": 2,
+          "speed_limit": 13.9,
+          "vehicles": 30,
+          "seed": 1,
+          "left_hand": false,
+          "green": 12,
+          "turn_lanes": true,
+          "protected_turns": false,
+          "turn_green": 6,
+          "permissive_turns": true,
+          "actuated": true,
+          "brake_for_bodies": false
+        },
+        "Transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "4406741e-6367-56c8-8e10-97ce595b41fe",
+      "name": "Car",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.2,
+            0.35,
+            0.75,
+            1
+          ],
+          "metallic": 0.3,
+          "roughness": 0.4,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            0,
+            0.75,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1.8,
+            1.4,
+            4.4
+          ]
+        }
+      },
+      "parent": "d5a1853a-f5b1-5388-bfbd-87a7eb9b6bce"
+    },
+    {
+      "uuid": "db578bc9-beb1-57d0-bbcb-84797af2e006",
+      "name": "Taxi Body",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.95,
+            0.75,
+            0.1,
+            1
+          ],
+          "metallic": 0.2,
+          "roughness": 0.35,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            0,
+            -20,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1.9,
+            1.5,
+            4.6
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "04db51e0-ccef-594c-a0fc-00ae88d3b778",
+      "name": "Roadworks",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            1,
+            0.45,
+            0.05,
+            1
+          ],
+          "metallic": 0,
+          "roughness": 0.6,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "TrafficObstacle": {
+          "radius": 1.5,
+          "enabled": true
+        },
+        "Transform": {
+          "position": [
+            5.25,
+            0.6,
+            -60
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            2.5,
+            1.2,
+            6
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "b0f5fb5a-6925-5e1e-81cc-9704ace1a1e6",
+      "name": "Fare Marker",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cylinder",
+          "base_color": [
+            0.2,
+            1,
+            0.4,
+            1
+          ],
+          "metallic": 0,
+          "roughness": 0.4,
+          "cast_shadows": false,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            0,
+            -20,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1.2,
+            6,
+            1.2
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "b439af5a-9218-55ac-981f-1813942d75a7",
+      "name": "Building 1",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.62,
+            0.55,
+            0.48,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            -66.0,
+            8.0,
+            -66.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            11.0,
+            16,
+            11.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "eb54a968-91b4-59cc-9b85-1434ce36515c",
+      "name": "Building 2",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.42,
+            0.46,
+            0.52,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            -54.0,
+            12.0,
+            -66.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            10.0,
+            24,
+            10.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "7a60cb70-4cf6-544b-9970-33c8e3f5dbb1",
+      "name": "Building 3",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.7,
+            0.68,
+            0.62,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            -66.0,
+            16.0,
+            -54.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            12.0,
+            32,
+            12.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "24b0e68f-96ec-5066-8601-fd6d0978f414",
+      "name": "Building 4",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.55,
+            0.57,
+            0.6,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            -54.0,
+            5.5,
+            -54.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            11.0,
+            11,
+            11.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "a9a5432e-b7fa-5ade-852b-07f4516856f0",
+      "name": "Building 5",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.62,
+            0.55,
+            0.48,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            -66.0,
+            9.5,
+            -26.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            10.0,
+            19,
+            10.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "6e433521-b273-5bea-a170-9e82e940a9b9",
+      "name": "Building 6",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.42,
+            0.46,
+            0.52,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            -54.0,
+            13.5,
+            -26.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            12.0,
+            27,
+            12.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "1b9334aa-f171-5621-8760-cc449e8e5ad1",
+      "name": "Building 7",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.7,
+            0.68,
+            0.62,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            -66.0,
+            17.5,
+            -14.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            11.0,
+            35,
+            11.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "582f7cac-9c67-5af0-92f2-ed685e4eb99d",
+      "name": "Building 8",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.55,
+            0.57,
+            0.6,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            -54.0,
+            7.0,
+            -14.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            10.0,
+            14,
+            10.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "a987647b-0739-5270-bb23-7e8a634e9667",
+      "name": "Building 9",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.62,
+            0.55,
+            0.48,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            -66.0,
+            11.0,
+            14.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            12.0,
+            22,
+            12.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "13b12871-7c48-5772-bf2d-8598a8de3cc3",
+      "name": "Building 10",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.42,
+            0.46,
+            0.52,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            -54.0,
+            15.0,
+            14.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            11.0,
+            30,
+            11.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "43d1cd81-a1c9-5693-81a5-3852fd6a274b",
+      "name": "Building 11",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.7,
+            0.68,
+            0.62,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            -66.0,
+            4.5,
+            26.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            10.0,
+            9,
+            10.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "f68bf9df-d4b7-59ca-a60e-ff261249799f",
+      "name": "Building 12",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.55,
+            0.57,
+            0.6,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            -54.0,
+            8.5,
+            26.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            12.0,
+            17,
+            12.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "480a89b5-2bbf-5a83-9fd1-837b03e6c2af",
+      "name": "Building 13",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.62,
+            0.55,
+            0.48,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            -66.0,
+            12.5,
+            54.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            11.0,
+            25,
+            11.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "078c0475-52bd-5322-b283-f6ccdcf1c341",
+      "name": "Building 14",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.42,
+            0.46,
+            0.52,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            -54.0,
+            16.5,
+            54.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            10.0,
+            33,
+            10.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "91dabaac-df7f-5e82-8550-0e02c50d205e",
+      "name": "Building 15",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.7,
+            0.68,
+            0.62,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            -66.0,
+            6.0,
+            66.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            12.0,
+            12,
+            12.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "8c4a1bb6-561f-5f6b-b470-b9ebb75931bb",
+      "name": "Building 16",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.55,
+            0.57,
+            0.6,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            -54.0,
+            10.0,
+            66.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            11.0,
+            20,
+            11.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "1b8a4b21-c2e3-59a8-a7c2-35e8764d4bcf",
+      "name": "Building 17",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.62,
+            0.55,
+            0.48,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            -26.0,
+            14.0,
+            -66.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            10.0,
+            28,
+            10.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "4bee4604-5967-5390-9f93-0a6a3702d3e6",
+      "name": "Building 18",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.42,
+            0.46,
+            0.52,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            -14.0,
+            18.0,
+            -66.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            12.0,
+            36,
+            12.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "fc1efc0e-9ad3-5102-9fce-f6bc78595bca",
+      "name": "Building 19",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.7,
+            0.68,
+            0.62,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            -26.0,
+            7.5,
+            -54.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            11.0,
+            15,
+            11.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "e315e61e-efbb-5c97-a197-cd11c1907d2d",
+      "name": "Building 20",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.55,
+            0.57,
+            0.6,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            -14.0,
+            11.5,
+            -54.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            10.0,
+            23,
+            10.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "8a1d100c-c7b8-5de9-aa44-f53a2632836e",
+      "name": "Building 21",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.62,
+            0.55,
+            0.48,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            -26.0,
+            15.5,
+            -26.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            12.0,
+            31,
+            12.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "cf9ee461-c115-5ef4-acd1-de0fdca5f14f",
+      "name": "Building 22",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.42,
+            0.46,
+            0.52,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            -14.0,
+            5.0,
+            -26.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            11.0,
+            10,
+            11.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "48558788-fd7f-5a8a-8896-3388b2ad9b43",
+      "name": "Building 23",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.7,
+            0.68,
+            0.62,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            -26.0,
+            9.0,
+            -14.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            10.0,
+            18,
+            10.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "c1269caa-4d10-505b-9426-1c410b0eac3c",
+      "name": "Building 24",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.55,
+            0.57,
+            0.6,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            -14.0,
+            13.0,
+            -14.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            12.0,
+            26,
+            12.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "373224e3-7ad7-512f-a4c5-7a5e9285ec66",
+      "name": "Building 25",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.62,
+            0.55,
+            0.48,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            -26.0,
+            17.0,
+            14.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            11.0,
+            34,
+            11.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "e8ec527d-cbbe-5b4d-9075-46c8c960d142",
+      "name": "Building 26",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.42,
+            0.46,
+            0.52,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            -14.0,
+            6.5,
+            14.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            10.0,
+            13,
+            10.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "3b44f829-1b1e-5428-9190-d6552a66661c",
+      "name": "Building 27",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.7,
+            0.68,
+            0.62,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            -26.0,
+            10.5,
+            26.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            12.0,
+            21,
+            12.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "606e7935-2e9c-5e24-a66b-c00a559e58ef",
+      "name": "Building 28",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.55,
+            0.57,
+            0.6,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            -14.0,
+            14.5,
+            26.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            11.0,
+            29,
+            11.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "e12d17ad-7008-59e8-b752-48b628febbca",
+      "name": "Building 29",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.62,
+            0.55,
+            0.48,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            -26.0,
+            4.0,
+            54.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            10.0,
+            8,
+            10.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "b9b52020-44d6-502e-ac04-c5865e7a809d",
+      "name": "Building 30",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.42,
+            0.46,
+            0.52,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            -14.0,
+            8.0,
+            54.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            12.0,
+            16,
+            12.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "e57242dc-2516-5f12-90ef-bac7dd48549b",
+      "name": "Building 31",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.7,
+            0.68,
+            0.62,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            -26.0,
+            12.0,
+            66.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            11.0,
+            24,
+            11.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "a6b89e6f-db0d-5b18-8c99-cd49efab41cb",
+      "name": "Building 32",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.55,
+            0.57,
+            0.6,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            -14.0,
+            16.0,
+            66.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            10.0,
+            32,
+            10.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "6724e63b-a28c-5292-bcef-11a58da5ca0b",
+      "name": "Building 33",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.62,
+            0.55,
+            0.48,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            14.0,
+            5.5,
+            -66.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            12.0,
+            11,
+            12.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "62a40cb5-1011-52e7-a0a6-f14e254ad53f",
+      "name": "Building 34",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.42,
+            0.46,
+            0.52,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            26.0,
+            9.5,
+            -66.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            11.0,
+            19,
+            11.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "0dded173-4eec-5f84-bedb-f830cf9e780f",
+      "name": "Building 35",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.7,
+            0.68,
+            0.62,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            14.0,
+            13.5,
+            -54.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            10.0,
+            27,
+            10.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "c2e4c8c9-b098-5f1a-8e71-ec392160c01b",
+      "name": "Building 36",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.55,
+            0.57,
+            0.6,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            26.0,
+            17.5,
+            -54.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            12.0,
+            35,
+            12.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "24cbaa60-6627-5c85-953e-23528a45a7d9",
+      "name": "Building 37",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.62,
+            0.55,
+            0.48,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            14.0,
+            7.0,
+            -26.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            11.0,
+            14,
+            11.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "7c066107-69d3-578d-85b7-2cf812ce3f01",
+      "name": "Building 38",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.42,
+            0.46,
+            0.52,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            26.0,
+            11.0,
+            -26.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            10.0,
+            22,
+            10.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "47ca6d96-f71c-5dfd-8f0b-22ca649dfe6e",
+      "name": "Building 39",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.7,
+            0.68,
+            0.62,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            14.0,
+            15.0,
+            -14.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            12.0,
+            30,
+            12.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "964e6436-e95d-5bac-a535-5ff401a0b082",
+      "name": "Building 40",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.55,
+            0.57,
+            0.6,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            26.0,
+            4.5,
+            -14.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            11.0,
+            9,
+            11.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "70c3a940-8e2a-5f15-92cd-28208b485165",
+      "name": "Building 41",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.62,
+            0.55,
+            0.48,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            14.0,
+            8.5,
+            14.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            10.0,
+            17,
+            10.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "b1fdd7d2-f60c-5da9-9c59-cdfa7887fe4d",
+      "name": "Building 42",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.42,
+            0.46,
+            0.52,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            26.0,
+            12.5,
+            14.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            12.0,
+            25,
+            12.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "55bfa82d-292b-5add-9f18-719f0f00f8f3",
+      "name": "Building 43",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.7,
+            0.68,
+            0.62,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            14.0,
+            16.5,
+            26.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            11.0,
+            33,
+            11.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "795c1bd7-ddf7-5bbb-a85c-f1711bc04188",
+      "name": "Building 44",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.55,
+            0.57,
+            0.6,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            26.0,
+            6.0,
+            26.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            10.0,
+            12,
+            10.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "f5044bfa-18d9-5bcc-9f5b-aa3171e27138",
+      "name": "Building 45",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.62,
+            0.55,
+            0.48,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            14.0,
+            10.0,
+            54.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            12.0,
+            20,
+            12.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "4c9bb49d-932c-5871-a5b2-3f11bbadae2d",
+      "name": "Building 46",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.42,
+            0.46,
+            0.52,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            26.0,
+            14.0,
+            54.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            11.0,
+            28,
+            11.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "3cc75b8f-03ed-5329-97b6-f36132bb2bf8",
+      "name": "Building 47",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.7,
+            0.68,
+            0.62,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            14.0,
+            18.0,
+            66.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            10.0,
+            36,
+            10.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "6d2ed811-6f0a-5988-8cfb-6293c9f2c16f",
+      "name": "Building 48",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.55,
+            0.57,
+            0.6,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            26.0,
+            7.5,
+            66.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            12.0,
+            15,
+            12.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "dd6adac1-5bd6-5335-b1e4-c894c082b30e",
+      "name": "Building 49",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.62,
+            0.55,
+            0.48,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            54.0,
+            11.5,
+            -66.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            11.0,
+            23,
+            11.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "e9915697-5a42-5c06-8dee-41d5d03b185a",
+      "name": "Building 50",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.42,
+            0.46,
+            0.52,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            66.0,
+            15.5,
+            -66.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            10.0,
+            31,
+            10.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "80b68a16-db97-582a-b6f9-b1b348325ed9",
+      "name": "Building 51",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.7,
+            0.68,
+            0.62,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            54.0,
+            5.0,
+            -54.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            12.0,
+            10,
+            12.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "94b86c95-2f64-5997-87e9-d52e6efdbe75",
+      "name": "Building 52",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.55,
+            0.57,
+            0.6,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            66.0,
+            9.0,
+            -54.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            11.0,
+            18,
+            11.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "b13e6a3a-d425-5337-9f88-93de0a8a4522",
+      "name": "Building 53",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.62,
+            0.55,
+            0.48,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            54.0,
+            13.0,
+            -26.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            10.0,
+            26,
+            10.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "4d93f081-e0ca-5efd-96fb-6c9c6d5a38a3",
+      "name": "Building 54",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.42,
+            0.46,
+            0.52,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            66.0,
+            17.0,
+            -26.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            12.0,
+            34,
+            12.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "3511aea6-1f71-5672-9b8d-a1740312c472",
+      "name": "Building 55",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.7,
+            0.68,
+            0.62,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            54.0,
+            6.5,
+            -14.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            11.0,
+            13,
+            11.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "afce8936-0464-5dcf-af1e-fb47a08e37fa",
+      "name": "Building 56",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.55,
+            0.57,
+            0.6,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            66.0,
+            10.5,
+            -14.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            10.0,
+            21,
+            10.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "30a58ad5-6722-5207-ab5c-e97fd4a31c22",
+      "name": "Building 57",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.62,
+            0.55,
+            0.48,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            54.0,
+            14.5,
+            14.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            12.0,
+            29,
+            12.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "a6b63f3e-e512-5246-8a01-8e2c94223672",
+      "name": "Building 58",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.42,
+            0.46,
+            0.52,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            66.0,
+            4.0,
+            14.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            11.0,
+            8,
+            11.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "b00a8851-959f-5674-9bfe-2053bae21b24",
+      "name": "Building 59",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.7,
+            0.68,
+            0.62,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            54.0,
+            8.0,
+            26.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            10.0,
+            16,
+            10.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "c7da5c6d-6140-5c21-ba06-2fb8c1261157",
+      "name": "Building 60",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.55,
+            0.57,
+            0.6,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            66.0,
+            12.0,
+            26.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            12.0,
+            24,
+            12.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "67940c30-98ea-524d-b7cb-071679a2b590",
+      "name": "Building 61",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.62,
+            0.55,
+            0.48,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            54.0,
+            16.0,
+            54.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            11.0,
+            32,
+            11.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "ca435a04-8fc0-5053-800b-ecb30e00abcc",
+      "name": "Building 62",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.42,
+            0.46,
+            0.52,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            66.0,
+            5.5,
+            54.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            10.0,
+            11,
+            10.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "139ce651-5d40-5e1b-899f-058e96e52ba0",
+      "name": "Building 63",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.7,
+            0.68,
+            0.62,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            54.0,
+            9.5,
+            66.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            12.0,
+            19,
+            12.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "69b9fc8c-c02a-5865-9341-337ae7e63bef",
+      "name": "Building 64",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "cube",
+          "base_color": [
+            0.55,
+            0.57,
+            0.6,
+            1
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            66.0,
+            13.5,
+            66.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            11.0,
+            27,
+            11.0
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "f420b8bb-e5ee-5dbd-a8f0-5b3f30df32de",
+      "name": "Dispatch",
+      "components": {
+        "Script": {
+          "script": "scripts/dispatch.luau",
+          "enabled": true,
+          "properties": {}
+        },
+        "Transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "a8b5a444-9777-4d14-ad34-e2d48269036c",
+      "name": "HUD",
+      "components": {
+        "Script": {
+          "script": "scripts/hud.luau",
+          "enabled": true,
+          "properties": {
+            "reverb_send": 0.18
+          }
+        },
+        "Transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "UiCanvas": {
+          "visible": true,
+          "scale_mode": "scale_with_screen",
+          "reference_size": [
+            1280,
+            720
+          ],
+          "match": 1,
+          "sort_order": 0,
+          "keyboard_navigation": false,
+          "blocks_input": false,
+          "use_safe_area": false,
+          "style_sheet": ""
+        }
+      }
+    },
+    {
+      "uuid": "5963d626-66e9-47b7-9e9e-0d4e0d7a7c69",
+      "name": "Help Button",
+      "parent": "a8b5a444-9777-4d14-ad34-e2d48269036c",
+      "components": {
+        "Transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "UiButton": {
+          "interactable": true,
+          "action": "toggle_help",
+          "normal": [
+            0.1599999964237213,
+            0.20000000298023224,
+            0.30000001192092896,
+            0.9200000166893005
+          ],
+          "hovered": [
+            0.23999999463558197,
+            0.3199999928474426,
+            0.5,
+            0.949999988079071
+          ],
+          "pressed": [
+            0.10000000149011612,
+            0.12999999523162842,
+            0.20000000298023224,
+            1
+          ],
+          "disabled": [
+            0.20000000298023224,
+            0.20000000298023224,
+            0.2199999988079071,
+            0.5
+          ]
+        },
+        "UiPanel": {
+          "color": [
+            0.05999999865889549,
+            0.07000000029802322,
+            0.10000000149011612,
+            0.75
+          ],
+          "corner_radius": 10,
+          "border_color": [
+            1,
+            1,
+            1,
+            0.15000000596046448
+          ],
+          "border_width": 1.5
+        },
+        "UiRect": {
+          "anchor_min": [
+            1,
+            0
+          ],
+          "anchor_max": [
+            1,
+            0
+          ],
+          "pivot": [
+            1,
+            0
+          ],
+          "position": [
+            -24,
+            24
+          ],
+          "size": [
+            164,
+            52
+          ],
+          "visible": true,
+          "opacity": 1,
+          "clip_children": false,
+          "grow_with_text": "none"
+        },
+        "UiText": {
+          "text": "Controls",
+          "key": "hud.controls",
+          "plural": "none",
+          "count": 0,
+          "count_end": 0,
+          "choice": "",
+          "params": "",
+          "font_size": 22,
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "align": "center",
+          "vertical_align": "middle",
+          "wrap": false,
+          "bold": true,
+          "shadow_color": [
+            0,
+            0,
+            0,
+            0.44999998807907104
+          ],
+          "shadow_offset": [
+            0,
+            2
+          ],
+          "font": "",
+          "rich": false,
+          "link_hover": [
+            1,
+            1,
+            1,
+            0.18000000715255737
+          ],
+          "direction": "auto"
+        }
+      }
+    },
+    {
+      "uuid": "799fcff5-dbee-41ba-82dd-65a59f6c151b",
+      "name": "Controls Panel",
+      "parent": "a8b5a444-9777-4d14-ad34-e2d48269036c",
+      "components": {
+        "Transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "UiPanel": {
+          "color": [
+            0.05999999865889549,
+            0.07000000029802322,
+            0.10000000149011612,
+            0.75
+          ],
+          "corner_radius": 10,
+          "border_color": [
+            1,
+            1,
+            1,
+            0.15000000596046448
+          ],
+          "border_width": 1.5
+        },
+        "UiRect": {
+          "anchor_min": [
+            1,
+            0
+          ],
+          "anchor_max": [
+            1,
+            0
+          ],
+          "pivot": [
+            1,
+            0
+          ],
+          "position": [
+            -24,
+            88
+          ],
+          "size": [
+            470,
+            178
+          ],
+          "visible": true,
+          "opacity": 1,
+          "clip_children": false,
+          "grow_with_text": "none"
+        }
+      }
+    },
+    {
+      "uuid": "c69933c8-2d0e-425e-968f-0439f82f41e1",
+      "name": "Save Status",
+      "parent": "a8b5a444-9777-4d14-ad34-e2d48269036c",
+      "components": {
+        "Transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "UiPanel": {
+          "color": [
+            0.05999999865889549,
+            0.07000000029802322,
+            0.10000000149011612,
+            0.75
+          ],
+          "corner_radius": 10,
+          "border_color": [
+            1,
+            1,
+            1,
+            0.15000000596046448
+          ],
+          "border_width": 1.5
+        },
+        "UiRect": {
+          "anchor_min": [
+            0.5,
+            1
+          ],
+          "anchor_max": [
+            0.5,
+            1
+          ],
+          "pivot": [
+            0.5,
+            1
+          ],
+          "position": [
+            0,
+            -32
+          ],
+          "size": [
+            420,
+            56
+          ],
+          "visible": false,
+          "opacity": 1,
+          "clip_children": false,
+          "grow_with_text": "none"
+        },
+        "UiText": {
+          "text": "Saved",
+          "key": "",
+          "plural": "none",
+          "count": 0,
+          "count_end": 0,
+          "choice": "",
+          "params": "",
+          "font_size": 24,
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "align": "center",
+          "vertical_align": "middle",
+          "wrap": false,
+          "bold": true,
+          "shadow_color": [
+            0,
+            0,
+            0,
+            0.44999998807907104
+          ],
+          "shadow_offset": [
+            0,
+            2
+          ],
+          "font": "",
+          "rich": false,
+          "link_hover": [
+            1,
+            1,
+            1,
+            0.18000000715255737
+          ],
+          "direction": "auto"
+        }
+      }
+    },
+    {
+      "uuid": "531e7fad-21d7-4fb3-af74-2eb376dcf98d",
+      "name": "Controls Text",
+      "parent": "799fcff5-dbee-41ba-82dd-65a59f6c151b",
+      "components": {
+        "Transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "UiRect": {
+          "anchor_min": [
+            0,
+            0
+          ],
+          "anchor_max": [
+            1,
+            1
+          ],
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "position": [
+            0,
+            0
+          ],
+          "size": [
+            -40,
+            -32
+          ],
+          "visible": true,
+          "opacity": 1,
+          "clip_children": false,
+          "grow_with_text": "none"
+        },
+        "UiText": {
+          "text": "Right mouse or right stick   turn the camera\nSpace   20 more cars\nG   short or long greens\nF5 / F9   quick save / load\nH   show / hide this panel",
+          "key": "",
+          "plural": "none",
+          "count": 0,
+          "count_end": 0,
+          "choice": "",
+          "params": "",
+          "font_size": 22,
+          "color": [
+            0.9200000166893005,
+            0.9399999976158142,
+            1,
+            1
+          ],
+          "align": "left",
+          "vertical_align": "top",
+          "wrap": false,
+          "bold": false,
+          "shadow_color": [
+            0,
+            0,
+            0,
+            0.44999998807907104
+          ],
+          "shadow_offset": [
+            0,
+            2
+          ],
+          "font": "",
+          "rich": false,
+          "link_hover": [
+            1,
+            1,
+            1,
+            0.18000000715255737
+          ],
+          "direction": "auto"
+        }
+      }
+    },
+    {
+      "uuid": "9ae4556e-da70-5603-bf00-0a67b6f9be90",
+      "name": "Status Text",
+      "parent": "a8b5a444-9777-4d14-ad34-e2d48269036c",
+      "components": {
+        "Transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "UiPanel": {
+          "color": [
+            0.05999999865889549,
+            0.07000000029802322,
+            0.10000000149011612,
+            0.75
+          ],
+          "corner_radius": 10,
+          "border_color": [
+            1,
+            1,
+            1,
+            0.15000000596046448
+          ],
+          "border_width": 1.5
+        },
+        "UiRect": {
+          "anchor_min": [
+            0,
+            0
+          ],
+          "anchor_max": [
+            0,
+            0
+          ],
+          "pivot": [
+            0,
+            0
+          ],
+          "position": [
+            24,
+            24
+          ],
+          "size": [
+            900,
+            64
+          ],
+          "visible": true,
+          "opacity": 1,
+          "clip_children": false,
+          "grow_with_text": "none"
+        },
+        "UiText": {
+          "text": "Fares 0 / 5",
+          "key": "",
+          "plural": "none",
+          "count": 0,
+          "count_end": 0,
+          "choice": "",
+          "params": "",
+          "font_size": 22,
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "align": "center",
+          "vertical_align": "middle",
+          "wrap": false,
+          "bold": true,
+          "shadow_color": [
+            0,
+            0,
+            0,
+            0.44999998807907104
+          ],
+          "shadow_offset": [
+            0,
+            2
+          ],
+          "font": "",
+          "rich": false,
+          "link_hover": [
+            1,
+            1,
+            1,
+            0.18000000715255737
+          ],
+          "direction": "auto"
+        }
+      }
+    },
+    {
+      "uuid": "58fa1cbf-64b2-5597-bb8b-602b5f0ef25c",
+      "name": "Banner",
+      "parent": "a8b5a444-9777-4d14-ad34-e2d48269036c",
+      "components": {
+        "Transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "UiPanel": {
+          "color": [
+            0.05999999865889549,
+            0.07000000029802322,
+            0.10000000149011612,
+            0.75
+          ],
+          "corner_radius": 10,
+          "border_color": [
+            1,
+            1,
+            1,
+            0.15000000596046448
+          ],
+          "border_width": 1.5
+        },
+        "UiRect": {
+          "anchor_min": [
+            0.5,
+            1
+          ],
+          "anchor_max": [
+            0.5,
+            1
+          ],
+          "pivot": [
+            0.5,
+            1
+          ],
+          "position": [
+            0,
+            -110
+          ],
+          "size": [
+            760,
+            80
+          ],
+          "visible": true,
+          "opacity": 1,
+          "clip_children": false,
+          "grow_with_text": "none"
+        },
+        "UiText": {
+          "text": "Rush Hour",
+          "key": "",
+          "plural": "none",
+          "count": 0,
+          "count_end": 0,
+          "choice": "",
+          "params": "",
+          "font_size": 32,
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "align": "center",
+          "vertical_align": "middle",
+          "wrap": false,
+          "bold": true,
+          "shadow_color": [
+            0,
+            0,
+            0,
+            0.44999998807907104
+          ],
+          "shadow_offset": [
+            0,
+            2
+          ],
+          "font": "",
+          "rich": false,
+          "link_hover": [
+            1,
+            1,
+            1,
+            0.18000000715255737
+          ],
+          "direction": "auto"
+        }
+      }
+    }
+  ]
+}

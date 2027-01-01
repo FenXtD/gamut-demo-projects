@@ -80,6 +80,24 @@ add_test(NAME gamut_sample_ridge_run_tests
 set_tests_properties(gamut_sample_ridge_run_tests PROPERTIES LABELS samples TIMEOUT 300
     PASS_REGULAR_EXPRESSION "6 passed, 0 failed, 0 skipped, 0 errors")
 
+# Rush Hour: the autoplay taxi delivers all five fares through the signalled grid, the
+# roadworks and rush hour (traffic in `gamut simulate`, ADR-2621).
+add_test(NAME gamut_sample_rush_hour
+    COMMAND ${CMAKE_COMMAND}
+        -DGAMUT=${GAMUT_CLI}
+        -DSOURCE=${CMAKE_CURRENT_SOURCE_DIR}/rush_hour
+        -DWORK=${CMAKE_CURRENT_BINARY_DIR}/sample_rush_hour
+        -DSCENE=scenes/autoplay.vscene
+        -DFRAMES=33000
+        -DSEED=1
+        "-DEXPECT=All fares delivered in;Fares 5 / 5"
+        -P ${CMAKE_CURRENT_SOURCE_DIR}/run_sample_test.cmake)
+set_tests_properties(gamut_sample_rush_hour PROPERTIES LABELS samples TIMEOUT 300)
+add_test(NAME gamut_sample_rush_hour_tests
+    COMMAND ${GAMUT_CLI} test ${CMAKE_CURRENT_SOURCE_DIR}/rush_hour --junit ${CMAKE_CURRENT_BINARY_DIR}/sample_rush_hour_tests.xml)
+set_tests_properties(gamut_sample_rush_hour_tests PROPERTIES LABELS samples TIMEOUT 300
+    PASS_REGULAR_EXPRESSION "4 passed, 0 failed, 0 skipped, 0 errors")
+
 # Ruin Runner: the autoplay scene's hero runs and jumps through all three platformer levels.
 add_test(NAME gamut_sample_platformer
     COMMAND ${CMAKE_COMMAND}

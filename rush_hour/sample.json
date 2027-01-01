@@ -1,0 +1,10 @@
+{
+  "summary": "A taxi shift across a city of traffic lights. Five fares, rush hour after the second; add cars and retime the lights to keep the city moving. Built on the traffic system: a generated road grid, actuated signals, routed cars and roadworks.",
+  "tags": [
+    "3D",
+    "Simulation",
+    "Traffic"
+  ],
+  "audience": "intermediate",
+  "order": 6
+}

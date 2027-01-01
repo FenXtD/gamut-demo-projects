@@ -28,7 +28,8 @@ function Player:drop_crate()
     local crate = scene.instantiate(self.crate, { position = p, name = "Dropped Crate" })
     table.insert(self.dropped, crate)
     if #self.dropped > self.max_crates then
-        scene.destroy(table.remove(self.dropped, 1))
+        local oldest = table.remove(self.dropped, 1)
+        if oldest then scene.destroy(oldest) end
     end
 end
 

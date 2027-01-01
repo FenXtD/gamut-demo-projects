@@ -5,7 +5,8 @@ local T = {}
 T.scene = "scenes/main.vscene"
 T.timeout = 60 * 15
 
-local function body() return scene.find("Player"):find_child("Robot") end
+local function player(): Entity return assert(scene.find("Player"), "Player exists") end
+local function body(): Entity return assert(player():find_child("Robot"), "Player has a Robot body") end
 
 local function starts_with(s, prefix) return string.sub(s, 1, #prefix) == prefix end
 
@@ -13,8 +14,8 @@ function T:test_walking_and_standing_pick_locomotion_frames(t)
     t:wait(10)
     local mm = body():motion_matching()
     t:expect(mm ~= nil, "the hiker's body has a MotionMatching component")
-    t:wait_until(function() return body():motion_matching().active end, 120, "motion matching active")
-    t:expect(body():motion_matching().database_frames > 100, "the pose database holds the locomotion clips")
+    t:wait_until(function() return assert(body():motion_matching()).active end, 120, "motion matching active")
+    t:expect(assert(body():motion_matching()).database_frames > 100, "the pose database holds the locomotion clips")
     t:hold("W")
     t:hold("LeftShift")
     t:wait_seconds(2.5)
@@ -33,14 +34,14 @@ function T:test_walking_and_standing_pick_locomotion_frames(t)
 end
 
 function T:test_a_jump_hands_over_to_the_controller(t)
-    t:wait_until(function() return scene.find("Player").grounded end, 120, "the hiker lands")
+    t:wait_until(function() return player().grounded end, 120, "the hiker lands")
     t:wait(10)
     t:press("Space")
     t:wait(6)
-    t:expect(not body():get("MotionMatching").enabled, "motion matching is off in the air")
-    t:wait_until(function() return scene.find("Player").grounded end, 120, "landed again")
+    t:expect(not assert(body():get("MotionMatching")).enabled, "motion matching is off in the air")
+    t:wait_until(function() return player().grounded end, 120, "landed again")
     t:wait(20)
-    t:expect(body():get("MotionMatching").enabled, "and back on after landing")
+    t:expect(assert(body():get("MotionMatching")).enabled, "and back on after landing")
 end
 
 return T

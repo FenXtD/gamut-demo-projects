@@ -1,6 +1,11 @@
 -- Ridge Run rules and terrain (ADR-1354): beacons stand on the ground, lighting one updates the HUD,
 -- and checkpoints carry lit beacons.
 local T = {}
+
+local function glow_light(beacon: string): {[string]: any}
+    local b = assert(scene.find(beacon), beacon .. " exists")
+    return assert(assert(b:find_child("Glow"), beacon .. " has a Glow"):get("Light"), beacon .. " glow has a Light")
+end
 T.scene = "scenes/main.vscene"
 T.timeout = 60 * 20
 
@@ -14,8 +19,9 @@ function T:test_beacons_stand_on_the_terrain(t)
     for i = 1, 5 do
         local b = scene.find("Beacon " .. i)
         t:expect(b ~= nil, "Beacon " .. i .. " exists")
+        if not b then continue end
         local p = b.position
-        t:near(p.y, terrain.height(p.x, p.z) + 0.4, 0.01, "Beacon " .. i .. " sits on the ground")
+        t:near(p.y, assert(terrain.height(p.x, p.z), "terrain under Beacon " .. i) + 0.4, 0.01, "Beacon " .. i .. " sits on the ground")
         t:expect(p.y > 12, "Beacon " .. i .. " is on a hilltop above the valley floor")
     end
     t:expect(string.find(status_text(), "Beacons 0 / 5", 1, true) ~= nil, "the HUD starts at zero")
@@ -40,10 +46,10 @@ end
 
 function T:test_checkpoints_keep_lit_beacons(t)
     t:wait(2)
-    local player = scene.find("Player")
-    player.position = scene.find("Beacon 3").position + vector.create(0, 0.5, 1)
+    local player = assert(scene.find("Player"), "Player exists")
+    player.position = assert(scene.find("Beacon 3"), "Beacon 3 exists").position + vector.create(0, 0.5, 1)
     t:wait_until(function() return string.find(status_text(), "Beacons 1 / 5", 1, true) ~= nil end, 60 * 2, "beacon 3 lit")
-    player.position = vector.create(0, terrain.height(0, 0) + 0.5, 0)
+    player.position = vector.create(0, assert(terrain.height(0, 0), "terrain at the origin") + 0.5, 0)
     t:wait(2)
     local ok, err = save.checkpoint("ridge_test")
     t:expect(ok, "checkpoint written: " .. tostring(err))
@@ -51,8 +57,8 @@ function T:test_checkpoints_keep_lit_beacons(t)
     t:expect(ok, "checkpoint restored: " .. tostring(err))
     t:wait(3)
     t:expect(string.find(status_text(), "Beacons 1 / 5", 1, true) ~= nil, "the restored run still has one beacon: " .. status_text())
-    t:expect(scene.find("Beacon 3"):find_child("Glow"):get("Light").intensity > 1, "beacon 3 is lit again")
-    t:near(scene.find("Beacon 1"):find_child("Glow"):get("Light").intensity, 0, 1e-4, "beacon 1 is still dark")
+    t:expect(glow_light("Beacon 3").intensity > 1, "beacon 3 is lit again")
+    t:near(glow_light("Beacon 1").intensity, 0, 1e-4, "beacon 1 is still dark")
     save.delete("ridge_test")
 end
 

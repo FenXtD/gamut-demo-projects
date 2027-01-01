@@ -9,7 +9,8 @@ function T:test_autopilot_lights_every_beacon(t)
         return s and string.find(s:get("UiText").text, "All beacons lit", 1, true) ~= nil
     end, 60 * 100, "all beacons lit")
     for i = 1, 5 do
-        t:expect(scene.find("Beacon " .. i):find_child("Flame"):particles().emitting, "Beacon " .. i .. " burns")
+        local flame = assert(assert(scene.find("Beacon " .. i), "Beacon " .. i):find_child("Flame"), "Beacon " .. i .. " flame")
+        t:expect(flame:particles().emitting, "Beacon " .. i .. " burns")
     end
 end
 

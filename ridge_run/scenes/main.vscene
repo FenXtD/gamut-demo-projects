@@ -346,6 +346,37 @@
       }
     },
     {
+      "uuid": "d9b4ebf3-408c-5c73-9b67-8154509c1b80",
+      "name": "Boulders",
+      "parent": "da55aebe-8362-5594-9bed-86b5c097beaf",
+      "components": {
+        "ProceduralGraph": {
+          "graph": "world/boulders.vpcg",
+          "seed": 0,
+          "default_primitive": "sphere",
+          "project": true
+        },
+        "Transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
       "uuid": "af5e5106-fcff-5bc4-969f-f6313b914fce",
       "name": "Beacon 1",
       "components": {

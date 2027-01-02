@@ -28,6 +28,9 @@ TERRAIN_SIZE = (160, 40, 160)
 # The beacons' (x, z); tools/terrain_ops.json raises a hill under each one, and
 # assets/scripts/ridge.luau lists them in the same order.
 BEACONS = [(30, -22), (-36, -40), (-52, 24), (12, 52), (56, 34)]
+BOULDERS_PATH = "world/boulders.vpcg"
+# Boulders keep this far (m, across the ground) from every beacon.
+BOULDER_CLEARANCE = 6
 # CC0 starter textures the 3D template writes (engine/project/src/starter_materials.cpp).
 GRASS_COLOR = "89bf7840-f653-4a02-8a4b-5d25f024f8ad"
 GRASS_NORMAL = "85c17507-08f7-4d5c-95db-8b077e147c6f"
@@ -88,6 +91,51 @@ def net_identity(player_template=False, replicate_transform=False):
             "relevancy_radius": 0, "priority": 1}
 
 
+def boulders_graph():
+    """A procedural graph (ADR-2501) that strews boulders over the hill flanks: an even Poisson
+    disc spread over the terrain, dropped onto it, kept where the ground slopes 14..40 degrees,
+    cleared around the beacons, turned and scaled at random. Each boulder records the slope it
+    stands on (ADR-2510), which tests/ridge.test.luau reads back with procgen.point."""
+    nodes, links = [], []
+
+    def node(kind, inputs, x, y):
+        nodes.append({"id": len(nodes) + 1, "type": kind, "position": [x, y], "inputs": inputs})
+        return len(nodes)
+
+    def link(a, pa, b, pb):
+        links.append({"from": [a, pa], "to": [b, pb]})
+
+    spread = node("pcg.poisson", {"size": [150, 0, 150], "radius": 7, "max_points": 2000}, 0, 0)
+    ground = node("pcg.project", {"offset": -0.15}, 220, 0)
+    flanks = node("pcg.filter_slope", {"min_degrees": 14, "max_degrees": 40}, 440, 0)
+    clear = node("pcg.difference", {"radius": BOULDER_CLEARANCE}, 660, 0)
+    turn = node("pcg.transform", {"scale_min": 0.6, "scale_max": 1.7, "align_to_normal": True}, 880, 0)
+    slope = node("pcg.set_attribute", {"name": "slope", "source": "slope"}, 1100, 0)
+    out = node("pcg.output", {}, 1320, 0)
+    link(spread, "points", ground, "points")
+    link(ground, "points", flanks, "points")
+    link(flanks, "inside", clear, "points")
+    link(clear, "points", turn, "points")
+    link(turn, "points", slope, "points")
+    link(slope, "points", out, "points")
+    # One point on each beacon, merged, is what Difference clears around.
+    beacons = None
+    for i, (x, z) in enumerate(BEACONS):
+        p = node("pcg.grid", {"origin": [x, 0, z], "count_x": 1, "count_z": 1}, 220 + 220 * i, 240)
+        if beacons is None:
+            beacons = p
+        else:
+            m = node("pcg.merge", {}, 220 + 220 * i, 400)
+            link(beacons, "points", m, "a")
+            link(p, "points", m, "b")
+            beacons = m
+    # Difference measures straight-line distance, so the beacon points go onto the hilltops too.
+    tops = node("pcg.project", {}, 220 + 220 * len(BEACONS), 400)
+    link(beacons, "points", tops, "points")
+    link(tops, "points", clear, "exclude")
+    return {"format": "gamut.graph", "version": 1, "domain": "procedural", "nodes": nodes, "links": links}
+
+
 def main():
     if len(sys.argv) < 3:
         sys.exit(__doc__)
@@ -137,6 +185,12 @@ def main():
                     "offset": -0.1, "draw_distance": 300, "fade_distance": 40, "impostor_distance": 60,
                     "max_instances": 4000, "min_distance": 0.5, "seed": 5},
         "Tree": {"kind": "branched", "single_mesh": True},
+        "Transform": transform()}})
+
+    (dst / "assets" / BOULDERS_PATH).parent.mkdir(parents=True, exist_ok=True)
+    (dst / "assets" / BOULDERS_PATH).write_text(json.dumps(boulders_graph(), indent=2) + "\n")
+    out.append({"uuid": uid("Boulders"), "name": "Boulders", "parent": uid("Highlands"), "components": {
+        "ProceduralGraph": {"graph": BOULDERS_PATH, "seed": 0, "default_primitive": "sphere", "project": True},
         "Transform": transform()}})
 
     fire = by_name["Fire"]

@@ -27,6 +27,32 @@ function T:test_beacons_stand_on_the_terrain(t)
     t:expect(string.find(status_text(), "Beacons 0 / 5", 1, true) ~= nil, "the HUD starts at zero")
 end
 
+-- The Boulders entity's procedural graph (assets/world/boulders.vpcg, ADR-2501) strews boulders
+-- over the hill flanks: on the ground, on 14..40 degree slopes, at least 6 m from every beacon.
+local BEACONS = {{30, -22}, {-36, -40}, {-52, 24}, {12, 52}, {56, 34}}
+function T:test_boulders_cover_the_hill_flanks(t)
+    local boulders = assert(scene.find("Boulders"), "Boulders exists")
+    t:wait_until(function() return #boulders:children() > 0 end, 60, "the graph places boulders")
+    local rocks = boulders:children()
+    t:expect(#rocks >= 20 and #rocks <= 400, "a scattering of boulders, not a wall: " .. #rocks)
+    for _, rock in rocks do
+        local p = procgen.point(rock)
+        t:expect(p ~= nil, rock.name .. " came from the graph")
+        if not p then continue end
+        local slope = p.attributes.slope
+        t:expect(slope >= 14 - 1e-3 and slope <= 40 + 1e-3, rock.name .. " stands on a hill flank: " .. slope)
+        local at = rock.position
+        t:near(at.y, assert(terrain.height(at.x, at.z), "terrain under " .. rock.name) - 0.15, 0.05, rock.name .. " sits on the ground")
+        for i, b in BEACONS do
+            -- Straight-line distance from the boulder's ground point to the ground under the beacon.
+            local top = assert(terrain.height(b[1], b[2]), "terrain under Beacon " .. i)
+            local d = math.sqrt((at.x - b[1]) ^ 2 + (at.y + 0.15 - top) ^ 2 + (at.z - b[2]) ^ 2)
+            t:expect(d >= 6 - 1e-3, rock.name .. " keeps clear of Beacon " .. i .. ": " .. d)
+        end
+    end
+    t:expect(procgen.point(boulders) == nil, "the Boulders entity itself is not a boulder")
+end
+
 function T:test_walking_up_to_a_beacon_lights_it(t)
     t:wait(2)
     local b = scene.find("Beacon 1")

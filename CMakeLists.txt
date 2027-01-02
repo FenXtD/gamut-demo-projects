@@ -49,7 +49,8 @@ set_tests_properties(gamut_sample_arena_tests PROPERTIES LABELS samples TIMEOUT 
     PASS_REGULAR_EXPRESSION "9 passed, 0 failed, 0 skipped, 0 errors")
 
 # Ridge Run: the autoplay hiker climbs the generated highlands and lights all five beacons
-# (terrain heightfield collision, `terrain.height` placement, particles, ADR-1354).
+# (terrain heightfield collision, `terrain.height` placement, particles, ADR-1354), past boulders a
+# procedural graph strews over the hill flanks (ADR-2501).
 add_test(NAME gamut_sample_ridge_run
     COMMAND ${CMAKE_COMMAND}
         -DGAMUT=${GAMUT_CLI}
@@ -78,7 +79,7 @@ set_tests_properties(gamut_sample_ridge_run_multiplayer PROPERTIES LABELS sample
 add_test(NAME gamut_sample_ridge_run_tests
     COMMAND ${GAMUT_CLI} test ${CMAKE_CURRENT_SOURCE_DIR}/ridge_run --junit ${CMAKE_CURRENT_BINARY_DIR}/sample_ridge_run_tests.xml)
 set_tests_properties(gamut_sample_ridge_run_tests PROPERTIES LABELS samples TIMEOUT 300
-    PASS_REGULAR_EXPRESSION "6 passed, 0 failed, 0 skipped, 0 errors")
+    PASS_REGULAR_EXPRESSION "7 passed, 0 failed, 0 skipped, 0 errors")
 
 # Rush Hour: the autoplay taxi delivers all five fares through the signalled grid, the
 # roadworks and rush hour (traffic in `gamut simulate`, ADR-2621).

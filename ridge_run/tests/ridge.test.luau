@@ -42,6 +42,8 @@ function T:test_boulders_cover_the_hill_flanks(t)
         local slope = p.attributes.slope
         t:expect(slope >= 14 - 1e-3 and slope <= 40 + 1e-3, rock.name .. " stands on a hill flank: " .. slope)
         local at = rock.position
+        local paint = assert(terrain.sample(at.x, at.z), "terrain under " .. rock.name).layers[2]
+        t:near(p.attributes.rock, paint, 1e-3, rock.name .. " records the rock paint under it")
         t:near(at.y, assert(terrain.height(at.x, at.z), "terrain under " .. rock.name) - 0.15, 0.05, rock.name .. " sits on the ground")
         for i, b in BEACONS do
             -- Straight-line distance from the boulder's ground point to the ground under the beacon.

@@ -95,7 +95,8 @@ def boulders_graph():
     """A procedural graph (ADR-2501) that strews boulders over the hill flanks: an even Poisson
     disc spread over the terrain, dropped onto it, kept where the ground slopes 14..40 degrees,
     cleared around the beacons, turned and scaled at random. Each boulder records the slope it
-    stands on (ADR-2510), which tests/ridge.test.luau reads back with procgen.point."""
+    stands on (ADR-2510) and the rock paint under it (ADR-2704), which tests/ridge.test.luau reads
+    back with procgen.point; boulders on bare rock are drawn larger."""
     nodes, links = [], []
 
     def node(kind, inputs, x, y):
@@ -111,13 +112,20 @@ def boulders_graph():
     clear = node("pcg.difference", {"radius": BOULDER_CLEARANCE}, 660, 0)
     turn = node("pcg.transform", {"scale_min": 0.6, "scale_max": 1.7, "align_to_normal": True}, 880, 0)
     slope = node("pcg.set_attribute", {"name": "slope", "source": "slope"}, 1100, 0)
-    out = node("pcg.output", {}, 1320, 0)
+    # How much rock paint (terrain layer 1) is under each boulder (ADR-2704): bigger boulders
+    # where the ground is bare rock.
+    rock = node("pcg.set_attribute", {"name": "rock", "source": "layer", "layer": 1}, 1320, 0)
+    size = node("pcg.use_attribute", {"name": "rock", "target": "scale", "in_min": 0, "in_max": 1,
+                                      "out_min": 0.7, "out_max": 1.4}, 1540, 0)
+    out = node("pcg.output", {}, 1760, 0)
     link(spread, "points", ground, "points")
     link(ground, "points", flanks, "points")
     link(flanks, "inside", clear, "points")
     link(clear, "points", turn, "points")
     link(turn, "points", slope, "points")
-    link(slope, "points", out, "points")
+    link(slope, "points", rock, "points")
+    link(rock, "points", size, "points")
+    link(size, "points", out, "points")
     # One point on each beacon, merged, is what Difference clears around.
     beacons = None
     for i, (x, z) in enumerate(BEACONS):

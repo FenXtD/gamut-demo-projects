@@ -9,7 +9,8 @@ operations (a valley floor, a hill under every beacon, two corner mountains, smo
 grass and rock by slope and covered with foliage trees. Boulders come from a procedural graph,
 `assets/world/boulders.vpcg`, on the `Boulders` entity: an even Poisson disc spread dropped onto
 the terrain, kept where the ground slopes 14 to 40 degrees, cleared 6 m around each beacon and
-turned and scaled at random. Sculpt a hill in the editor and the boulders follow it; open the
+turned and scaled at random, and drawn larger where the terrain is painted bare rock (the graph
+reads paint layer 1 under each boulder). Sculpt a hill in the editor and the boulders follow it; open the
 graph to change the rules. `tests/ridge.test.luau` checks every boulder's slope, footing and
 distance from the beacons through `procgen.point`. The beacons are dropped onto the ground
 with `terrain.height` when the run starts, so regenerating or sculpting the terrain keeps them on

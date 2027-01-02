@@ -55,6 +55,44 @@ function T:test_boulders_cover_the_hill_flanks(t)
     t:expect(procgen.point(boulders) == nil, "the Boulders entity itself is not a boulder")
 end
 
+-- The Cairns entity's graph (assets/world/cairns.vpcg) lines the Trail spline with cairn prefab
+-- instances (prefabs/cairn.vprefab): a pair every 12 m, 1.8 m either side, on the ground and at
+-- least 5 m from every beacon. Boulders keep 3 m off the trail.
+local function trail_distance(x: number, z: number): number
+    local pts = assert(scene.find("Trail"), "Trail exists"):get("Spline").points
+    local best = math.huge
+    for i = 1, #pts - 1 do
+        local a, b = pts[i], pts[i + 1]
+        local dx, dz = b.x - a.x, b.z - a.z
+        local f = math.clamp(((x - a.x) * dx + (z - a.z) * dz) / (dx * dx + dz * dz), 0, 1)
+        best = math.min(best, math.sqrt((x - a.x - dx * f) ^ 2 + (z - a.z - dz * f) ^ 2))
+    end
+    return best
+end
+
+function T:test_cairns_line_the_trail(t)
+    local cairns = assert(scene.find("Cairns"), "Cairns exists")
+    t:wait_until(function() return #cairns:children() > 0 end, 60, "the graph places cairns")
+    local stacks = cairns:children()
+    t:expect(#stacks >= 30 and #stacks <= 120, "a pair of cairns every 12 m of trail: " .. #stacks)
+    for _, c in stacks do
+        t:expect(procgen.point(c) ~= nil, c.name .. " came from the graph")
+        t:equal(#c:children(), 3, c.name .. " is a cairn prefab instance (three stones)")
+        t:expect(c:get("Collider") ~= nil, c.name .. " keeps the prefab's collider")
+        local at = c.position
+        t:near(trail_distance(at.x, at.z), 1.8, 0.05, c.name .. " stands beside the trail")
+        t:near(at.y, assert(terrain.height(at.x, at.z), "terrain under " .. c.name) - 0.05, 0.05, c.name .. " sits on the ground")
+        for i, b in BEACONS do
+            local d = math.sqrt((at.x - b[1]) ^ 2 + (at.z - b[2]) ^ 2)
+            t:expect(d >= 5 - 1e-3, c.name .. " keeps clear of Beacon " .. i .. ": " .. d)
+        end
+    end
+    for _, rock in assert(scene.find("Boulders"), "Boulders exists"):children() do
+        local at = rock.position
+        t:expect(trail_distance(at.x, at.z) > 3 - 1e-3, rock.name .. " keeps off the trail")
+    end
+end
+
 function T:test_walking_up_to_a_beacon_lights_it(t)
     t:wait(2)
     local b = scene.find("Beacon 1")

@@ -1,0 +1,158 @@
+{
+  "format": "gamut.prefab",
+  "version": 1,
+  "name": "Cairn",
+  "entities": [
+    {
+      "uuid": "40cfa430-22d0-5054-93a8-c3e849d0d314",
+      "name": "Cairn",
+      "components": {
+        "Collider": {
+          "shape": "box",
+          "size": [
+            0.9,
+            0.9,
+            0.9
+          ],
+          "offset": [
+            0,
+            0.45,
+            0
+          ]
+        },
+        "Transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "37aaf13e-ea70-5b45-8e9a-f387d344f57e",
+      "name": "Base",
+      "parent": "40cfa430-22d0-5054-93a8-c3e849d0d314",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "sphere",
+          "base_color": [
+            0.46,
+            0.45,
+            0.42,
+            1
+          ],
+          "metallic": 0,
+          "roughness": 0.9,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            0,
+            0.18,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            0.9,
+            0.36,
+            0.8
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "869181f6-ec11-5010-a710-7744e322ee10",
+      "name": "Middle",
+      "parent": "40cfa430-22d0-5054-93a8-c3e849d0d314",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "sphere",
+          "base_color": [
+            0.46,
+            0.45,
+            0.42,
+            1
+          ],
+          "metallic": 0,
+          "roughness": 0.9,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            0,
+            0.48,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            0.62,
+            0.3,
+            0.58
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "a8b9f324-0cef-5d38-b228-b61db93fb3eb",
+      "name": "Top",
+      "parent": "40cfa430-22d0-5054-93a8-c3e849d0d314",
+      "components": {
+        "MeshRenderer": {
+          "primitive": "sphere",
+          "base_color": [
+            0.46,
+            0.45,
+            0.42,
+            1
+          ],
+          "metallic": 0,
+          "roughness": 0.9,
+          "cast_shadows": true,
+          "visible": true
+        },
+        "Transform": {
+          "position": [
+            0,
+            0.72,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            0.36,
+            0.24,
+            0.34
+          ]
+        }
+      }
+    }
+  ]
+}

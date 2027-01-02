@@ -1,0 +1,360 @@
+{
+  "format": "gamut.graph",
+  "version": 1,
+  "domain": "procedural",
+  "nodes": [
+    {
+      "id": 1,
+      "type": "pcg.spline_sample",
+      "position": [
+        0,
+        0
+      ],
+      "inputs": {
+        "spline": "Trail",
+        "spacing": 12,
+        "offset": 1.8,
+        "both_sides": true
+      }
+    },
+    {
+      "id": 2,
+      "type": "pcg.project",
+      "position": [
+        220,
+        0
+      ],
+      "inputs": {
+        "offset": -0.05
+      }
+    },
+    {
+      "id": 3,
+      "type": "pcg.difference",
+      "position": [
+        440,
+        0
+      ],
+      "inputs": {
+        "radius": 5,
+        "across_ground": true
+      }
+    },
+    {
+      "id": 4,
+      "type": "pcg.transform",
+      "position": [
+        660,
+        0
+      ],
+      "inputs": {
+        "yaw_min": 0,
+        "yaw_max": 360,
+        "scale_min": 0.8,
+        "scale_max": 1.2
+      }
+    },
+    {
+      "id": 5,
+      "type": "pcg.asset",
+      "position": [
+        880,
+        0
+      ],
+      "inputs": {
+        "asset": "prefabs/cairn.vprefab"
+      }
+    },
+    {
+      "id": 6,
+      "type": "pcg.output",
+      "position": [
+        1100,
+        0
+      ],
+      "inputs": {}
+    },
+    {
+      "id": 7,
+      "type": "pcg.grid",
+      "position": [
+        0,
+        240
+      ],
+      "inputs": {
+        "origin": [
+          30,
+          0,
+          -22
+        ],
+        "count_x": 1,
+        "count_z": 1
+      }
+    },
+    {
+      "id": 8,
+      "type": "pcg.grid",
+      "position": [
+        220,
+        240
+      ],
+      "inputs": {
+        "origin": [
+          -36,
+          0,
+          -40
+        ],
+        "count_x": 1,
+        "count_z": 1
+      }
+    },
+    {
+      "id": 9,
+      "type": "pcg.merge",
+      "position": [
+        220,
+        400
+      ],
+      "inputs": {}
+    },
+    {
+      "id": 10,
+      "type": "pcg.grid",
+      "position": [
+        440,
+        240
+      ],
+      "inputs": {
+        "origin": [
+          -52,
+          0,
+          24
+        ],
+        "count_x": 1,
+        "count_z": 1
+      }
+    },
+    {
+      "id": 11,
+      "type": "pcg.merge",
+      "position": [
+        440,
+        400
+      ],
+      "inputs": {}
+    },
+    {
+      "id": 12,
+      "type": "pcg.grid",
+      "position": [
+        660,
+        240
+      ],
+      "inputs": {
+        "origin": [
+          12,
+          0,
+          52
+        ],
+        "count_x": 1,
+        "count_z": 1
+      }
+    },
+    {
+      "id": 13,
+      "type": "pcg.merge",
+      "position": [
+        660,
+        400
+      ],
+      "inputs": {}
+    },
+    {
+      "id": 14,
+      "type": "pcg.grid",
+      "position": [
+        880,
+        240
+      ],
+      "inputs": {
+        "origin": [
+          56,
+          0,
+          34
+        ],
+        "count_x": 1,
+        "count_z": 1
+      }
+    },
+    {
+      "id": 15,
+      "type": "pcg.merge",
+      "position": [
+        880,
+        400
+      ],
+      "inputs": {}
+    },
+    {
+      "id": 16,
+      "type": "pcg.project",
+      "position": [
+        1100,
+        400
+      ],
+      "inputs": {}
+    }
+  ],
+  "links": [
+    {
+      "from": [
+        1,
+        "points"
+      ],
+      "to": [
+        2,
+        "points"
+      ]
+    },
+    {
+      "from": [
+        2,
+        "points"
+      ],
+      "to": [
+        3,
+        "points"
+      ]
+    },
+    {
+      "from": [
+        3,
+        "points"
+      ],
+      "to": [
+        4,
+        "points"
+      ]
+    },
+    {
+      "from": [
+        4,
+        "points"
+      ],
+      "to": [
+        5,
+        "points"
+      ]
+    },
+    {
+      "from": [
+        5,
+        "points"
+      ],
+      "to": [
+        6,
+        "points"
+      ]
+    },
+    {
+      "from": [
+        7,
+        "points"
+      ],
+      "to": [
+        9,
+        "a"
+      ]
+    },
+    {
+      "from": [
+        8,
+        "points"
+      ],
+      "to": [
+        9,
+        "b"
+      ]
+    },
+    {
+      "from": [
+        9,
+        "points"
+      ],
+      "to": [
+        11,
+        "a"
+      ]
+    },
+    {
+      "from": [
+        10,
+        "points"
+      ],
+      "to": [
+        11,
+        "b"
+      ]
+    },
+    {
+      "from": [
+        11,
+        "points"
+      ],
+      "to": [
+        13,
+        "a"
+      ]
+    },
+    {
+      "from": [
+        12,
+        "points"
+      ],
+      "to": [
+        13,
+        "b"
+      ]
+    },
+    {
+      "from": [
+        13,
+        "points"
+      ],
+      "to": [
+        15,
+        "a"
+      ]
+    },
+    {
+      "from": [
+        14,
+        "points"
+      ],
+      "to": [
+        15,
+        "b"
+      ]
+    },
+    {
+      "from": [
+        15,
+        "points"
+      ],
+      "to": [
+        16,
+        "points"
+      ]
+    },
+    {
+      "from": [
+        16,
+        "points"
+      ],
+      "to": [
+        3,
+        "exclude"
+      ]
+    }
+  ]
+}

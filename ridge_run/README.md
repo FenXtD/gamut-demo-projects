@@ -8,11 +8,14 @@ A third-person 3D exploration game built on Gamut's terrain system. The highland
 operations (a valley floor, a hill under every beacon, two corner mountains, smoothing), painted
 grass and rock by slope and covered with foliage trees. Boulders come from a procedural graph,
 `assets/world/boulders.vpcg`, on the `Boulders` entity: an even Poisson disc spread dropped onto
-the terrain, kept where the ground slopes 14 to 40 degrees, cleared 6 m around each beacon and
-turned and scaled at random, and drawn larger where the terrain is painted bare rock (the graph
+the terrain, kept where the ground slopes 14 to 40 degrees, cleared 6 m around each beacon and 3 m
+either side of the trail, turned and scaled at random, and drawn larger where the terrain is painted bare rock (the graph
 reads paint layer 1 under each boulder). Sculpt a hill in the editor and the boulders follow it; open the
 graph to change the rules. `tests/ridge.test.luau` checks every boulder's slope, footing and
-distance from the beacons through `procgen.point`. The beacons are dropped onto the ground
+distance from the beacons through `procgen.point`. The trail is a Spline entity, `Trail`, from
+the start past every beacon; a second graph, `assets/world/cairns.vpcg` on the `Cairns` entity,
+lines it with instances of the `prefabs/cairn.vprefab` stone stack, a pair every 12 m, so
+moving a trail point in the editor moves the cairns and the gap in the boulders with it. The beacons are dropped onto the ground
 with `terrain.height` when the run starts, so regenerating or sculpting the terrain keeps them on
 their hilltops.
 

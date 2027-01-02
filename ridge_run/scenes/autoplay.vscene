@@ -377,6 +377,103 @@
       }
     },
     {
+      "uuid": "570ce3c8-f4ed-55ae-8d5a-dbdca991ccc9",
+      "name": "Trail",
+      "parent": "da55aebe-8362-5594-9bed-86b5c097beaf",
+      "components": {
+        "Spline": {
+          "points": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              30,
+              0,
+              -22
+            ],
+            [
+              -36,
+              0,
+              -40
+            ],
+            [
+              -52,
+              0,
+              24
+            ],
+            [
+              12,
+              0,
+              52
+            ],
+            [
+              56,
+              0,
+              34
+            ]
+          ],
+          "closed": false,
+          "type": "linear",
+          "up": [
+            0,
+            1,
+            0
+          ]
+        },
+        "Transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "a78f677c-9563-5e4f-813b-411b66a3cb1c",
+      "name": "Cairns",
+      "parent": "da55aebe-8362-5594-9bed-86b5c097beaf",
+      "components": {
+        "ProceduralGraph": {
+          "graph": "world/cairns.vpcg",
+          "seed": 0,
+          "default_primitive": "sphere",
+          "project": true
+        },
+        "Transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
       "uuid": "af5e5106-fcff-5bc4-969f-f6313b914fce",
       "name": "Beacon 1",
       "components": {
